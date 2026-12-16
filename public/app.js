@@ -19,8 +19,8 @@ const paths=[
 ];
 function name(i){return ["KazeXor Patches",t("Mạng và DNS trên iOS","iOS networking and DNS"),"GDrive Turbo Copy","VMware Desktop","WebFilm",t("Hồ sơ GitHub","GitHub profile")][i]}
 function desc(i){return [
- t("Tra cứu bản vá Morphe cho Android và trạng thái kiểm thử từng ứng dụng.","Explore Morphe patches and device testing for each Android app."),
- t("Tìm quy tắc theo tên tệp, mục đích và cách định tuyến.","Browse network rules by file, purpose and routing policy."),
+ t("Phân tích bytecode Android, tra cứu bản vá và kết quả thử trên thiết bị.","Android bytecode analysis, patch catalog and physical device test status."),
+ t("Tra cứu quy tắc bảo vệ quyền riêng tư, lọc tên miền và định tuyến lưu lượng.","Explore rules for privacy, domain filtering and traffic routing."),
  t("Sao chép thư mục Drive và tiếp tục sau khi gián đoạn.","Copy Drive folders and resume interrupted jobs."),
  t("Đối chiếu bộ cài Workstation và Fusion theo hệ điều hành.","Look up Workstation and Fusion installers by operating system."),
  t("Xem phím tắt và điều kiện hỗ trợ của trình phát video.","Find player shortcuts and browser compatibility notes.")][i]}
@@ -32,7 +32,7 @@ function list(rows,empty){return rows.join("")||'<p class="empty">'+esc(empty||t
 function entry(a,b,side=""){return '<div class="entry"><div><strong>'+a+'</strong>'+(b?'<p>'+b+'</p>':"")+'</div>'+side+'</div>'}
 function badge(x){return '<span class="tag">'+esc(x)+'</span>'}
 function cards(){
- main.innerHTML='<section class="hero"><div><h1>Nguyễn Ngọc Anh Tú</h1><p>'+t("Mình nghiên cứu bảo mật ứng dụng di động và phát triển công cụ mã nguồn mở cho Android, iOS và Google Drive.","I research mobile app security and build open source tools for Android, iOS and Google Drive.")+'</p><div class="row">'+link("#docs",t("Tra cứu tài liệu","Browse docs"),"button")+link(root,"GitHub ↗")+'</div></div></section><div class="row between heading"><h2>'+t("Dự án","Projects")+'</h2>'+input(t("Tìm trong 5 dự án","Search 5 projects"))+'</div><div class="list" id="items"></div>';
+ main.innerHTML='<section class="hero"><div><h1>Nguyễn Ngọc Anh Tú</h1><p>'+t("Mình làm trong lĩnh vực an ninh mạng, tập trung vào phân tích ngược DEX và ELF64, phòng vệ mạng và DNS trên iOS.","I work in cybersecurity, focusing on DEX and ELF64 reverse engineering and on network and DNS defense for iOS.")+'</p><div class="row">'+link(root+"/kazexor-patches/blob/main/research/INDEX.md",t("Ghi chép nghiên cứu","Research notes"),"button")+link(root,"GitHub ↗")+'</div></div></section><div class="row between heading"><h2>'+t("Nghiên cứu và công cụ","Research and tools")+'</h2>'+input(t("Tìm trong 5 dự án","Search 5 projects"))+'</div><div class="list" id="items"></div>';
  function update(){const q=norm($("q").value.trim());$("items").innerHTML=list(routes.map((r,i)=>{
   const d=data.projects[i];
   if(!norm([r,name(i),d.name,desc(i)].join(" ")).includes(q))return "";
@@ -113,7 +113,7 @@ function render(){
  const i=routes.indexOf(view);
  current=Object.hasOwn(pages,view)?view:"projects";
  document.documentElement.lang=en?"en":"vi";$("language").textContent=t("English","Tiếng Việt");$("language").lang=t("en","vi");$("theme").ariaLabel=t("Đổi giao diện","Switch theme");
- document.title=(i>=0?name(i):current==="projects"?"Nguyễn Ngọc Anh Tú":labels[current])+" · K4Z3X0R";
+ document.title=(i>=0?name(i):current==="projects"?t("Nguyễn Ngọc Anh Tú · An ninh mạng","Nguyễn Ngọc Anh Tú · Cybersecurity"):labels[current])+" · K4Z3X0R";
  document.querySelector("nav").innerHTML=Object.entries(labels).map(([k,v])=>'<a href="#'+k+'" aria-current="'+(k===current)+'">'+v+'</a>').join("");
  if(i>=0)project(i);else pages[current]();
  document.querySelector("footer").innerHTML='<span>'+t("Cập nhật ","Updated ")+new Date(data.updated).toLocaleString(en?"en-GB":"vi-VN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Ho_Chi_Minh"})+' (UTC+7)</span>'+link(root+"/k4z3x0r.github.io",t("Mã nguồn website ↗","Website source ↗"));

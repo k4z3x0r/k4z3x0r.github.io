@@ -2,7 +2,7 @@
 
 [Website](https://k4z3x0r.github.io/) · [English](https://k4z3x0r.github.io/?lang=en) · [Tài liệu](https://k4z3x0r.github.io/#docs) · [Bản phát hành](https://k4z3x0r.github.io/#releases)
 
-Danh mục song ngữ của năm dự án công khai. Dữ liệu được tổng hợp từ các kho của [k4z3x0r](https://github.com/k4z3x0r). Website lấy danh sách Android theo thẻ ổn định, quy tắc từ tài liệu iOS, mã SHA-256 từ danh mục VMware và số liệu theo ngày từ kho hồ sơ. Không có dịch vụ phân tích người truy cập.
+Hồ sơ an ninh mạng của Nguyễn Ngọc Anh Tú, tập trung vào phân tích ngược DEX và ELF64 cùng phòng vệ mạng và DNS trên iOS. Dữ liệu được tổng hợp từ các kho của [k4z3x0r](https://github.com/k4z3x0r). Website lấy danh sách Android theo thẻ ổn định, quy tắc từ tài liệu iOS, mã SHA-256 từ danh mục VMware và số liệu theo ngày từ kho hồ sơ. Không có dịch vụ phân tích người truy cập.
 
 ## Chạy tại máy
 
